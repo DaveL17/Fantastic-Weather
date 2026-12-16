@@ -1,5 +1,8 @@
 #### Reminder: Support for the Dark Sky Weather API and this plugin have ended.
 
+### v2025.2.18
+- Increases the text size of the alert count badge in the forecast summary email from 12px to 14px.
+
 ### v2025.2.17 [released]
 - Fixes the "Sign Up For a Key at Pirate Weather" button, which could open the old Dark Sky site. It now always opens
   the Pirate Weather sign-up page, and the hidden `launchParameters` field it used is removed.

@@ -66,7 +66,7 @@ __copyright__ = Dave.__copyright__
 __license__   = Dave.__license__
 __build__     = Dave.__build__
 __title__     = "Fantastically Useful Weather Utility"
-__version__   = "2025.2.17"
+__version__   = "2025.2.18"
 
 
 # =============================================================================
@@ -913,7 +913,7 @@ class Plugin(indigo.PluginBase):
         <td style="{card_title_style}">Alerts</td>
         <td style="{card_title_style}text-align:right;">
           <span style="display:inline-block;min-width:20px;padding:2px 9px;border-radius:12px;
-            font-size:12px;font-weight:700;font-family:{font};{badge_style}">{alert_count}</span>
+            font-size:14px;font-weight:700;font-family:{font};{badge_style}">{alert_count}</span>
         </td>
       </tr>
       {alerts_html}
