@@ -503,10 +503,10 @@ class Plugin(indigo.PluginBase):
             # ======================== Validate Trigger Unique ========================
             # Limit weather location offline triggers to one per device
             if dev_id in self.masterTriggerDict and event_id != self.masterTriggerDict[dev_id][1]:
-                error_msg_dict['listOfDevices'] = (
+                error_msg_dict['list_of_devices'] = (
                     "Please select a weather device without an existing offline trigger."
                 )
-                values_dict['listOfDevices'] = ''
+                values_dict['list_of_devices'] = ''
 
             # ============================ Validate Timer =============================
             try:
@@ -1335,7 +1335,7 @@ class Plugin(indigo.PluginBase):
                     )
 
             # ================================= No Alerts =================================
-            if alerts_data == "Not available":
+            if alerts_data == "Not available" or not alerts_data:
                 alerts_states_list.append(
                     {'key': 'alertStatus', 'value': False, 'uiValue': "False"}
                 )
@@ -2887,7 +2887,7 @@ class Plugin(indigo.PluginBase):
                 # ============================ Severe Weather Alert ============================
                 for trigger in indigo.triggers.iter('self.weatherAlert'):
 
-                    if int(trigger.pluginProps['listOfDevices']) == dev.id \
+                    if int(trigger.pluginProps['list_of_devices']) == dev.id \
                             and dev.states['alertStatus'] and trigger.enabled:
 
                         self.logger.warning(
