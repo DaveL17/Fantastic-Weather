@@ -2,6 +2,11 @@
 
 ### v2025.2.18
 - Increases the text size of the alert count badge in the forecast summary email from 12px to 14px.
+- Fixes the severe weather alert trigger, which looked for the selected device under an old field name
+  (`listOfDevices`) and could not fire.
+- Fixes the error shown when a second offline trigger is created for the same weather device, so that it's attached to
+  the device field in the trigger dialog.
+- Fixes the alert states when the weather data has an empty alerts list, which is now treated as no alerts.
 
 ### v2025.2.17 [released]
 - Fixes the "Sign Up For a Key at Pirate Weather" button, which could open the old Dark Sky site. It now always opens
