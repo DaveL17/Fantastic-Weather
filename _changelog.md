@@ -1,5 +1,12 @@
 #### Reminder: Support for the Dark Sky Weather API and this plugin have ended.
 
+### v2025.2.19
+- Adds `currentDayLiquid`, `currentDaySnow` and `currentDayIce` states to the Weather device, showing the
+  precipitation so far today (from midnight in the location's timezone). The amounts come from weather models, and snow
+  is snow depth rather than liquid water equivalent.
+- Requests version 2 of the Pirate Weather API, which those states need. Precipitation types can now also be "ice" and
+  "mixed", which were reported as "sleet" before. The forecast summary email shows "mixed" as "mixed precipitation".
+
 ### v2025.2.18
 - Increases the text size of the alert count badge in the forecast summary email from 12px to 14px.
 - Fixes the severe weather alert trigger, which looked for the selected device under an old field name

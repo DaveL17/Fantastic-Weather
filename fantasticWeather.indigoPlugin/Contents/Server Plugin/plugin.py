@@ -66,7 +66,7 @@ __copyright__ = Dave.__copyright__
 __license__   = Dave.__license__
 __build__     = Dave.__build__
 __title__     = "Fantastically Useful Weather Utility"
-__version__   = "2025.2.18"
+__version__   = "2025.2.19"
 
 
 # =============================================================================
@@ -783,6 +783,8 @@ class Plugin(indigo.PluginBase):
                 # Adjust for when Dark Sky doesn't send a defined precip type.
                 if not precip_type or precip_type.lower() in ("not available", "none"):
                     precip_type = "precipitation"
+                elif precip_type.lower() == "mixed":
+                    precip_type = "mixed precipitation"
 
                 # When the high and low occur, in the location timezone. The API's low is the overnight
                 # low (6:01 pm to 6:00 am), so say so when its time falls on the following day.
@@ -1142,7 +1144,7 @@ class Plugin(indigo.PluginBase):
         if location not in self.masterWeatherDict:
             source_url = (
                 f"https://api.pirateweather.net/forecast/{api_key}/{latitude},{longitude}?"
-                f"exclude='minutely'&extend=''&units={units}&lang={language}"
+                f"exclude='minutely'&extend=''&units={units}&lang={language}&version=2"
             )
 
             # Start download timer.
@@ -2551,6 +2553,25 @@ class Plugin(indigo.PluginBase):
             weather_states_list.append(
                 {'key': 'precipProbabilityIcon', 'value': round(precip_probability)}
             )
+
+            # ========================= Precip So Far Today =========================
+            # The amounts since midnight, which the API only includes in the 'currently' block. Snow is
+            # snow depth, not liquid water equivalent. If an amount is missing, the state keeps its last
+            # value because a placeholder (-99) would distort charts of the running total.
+            for key in ('currentDayLiquid', 'currentDaySnow', 'currentDayIce'):
+                amount, _ = self.fix_corrupted_data(
+                    val=self.nested_lookup(obj=weather_data, keys=('currently', key,))
+                )
+                if amount < 0:
+                    self.logger.debug(f"{key} is missing from the weather data. Keeping its last value.")
+                    continue
+
+                weather_states_list.append(
+                    {'key': key,
+                     'value': amount,
+                     'uiValue': self.ui_format_rain(dev=dev, val=amount)
+                     }
+                )
 
             # ================================== Summary ==================================
             weather_states_list.append(

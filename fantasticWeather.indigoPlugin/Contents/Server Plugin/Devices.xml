@@ -5046,6 +5046,24 @@ file:///Users/username/Desktop/imagefile.png
                 <ControlPageLabel>Current Conditions - Precipitation Probability (Icon)</ControlPageLabel>
             </State>
 
+            <State id="currentDayLiquid">
+                <ValueType>Float</ValueType>
+                <TriggerLabel>Current Conditions - Liquid Precipitation So Far Today</TriggerLabel>
+                <ControlPageLabel>Current Conditions - Liquid Precipitation So Far Today</ControlPageLabel>
+            </State>
+
+            <State id="currentDaySnow">
+                <ValueType>Float</ValueType>
+                <TriggerLabel>Current Conditions - Snowfall So Far Today</TriggerLabel>
+                <ControlPageLabel>Current Conditions - Snowfall So Far Today</ControlPageLabel>
+            </State>
+
+            <State id="currentDayIce">
+                <ValueType>Float</ValueType>
+                <TriggerLabel>Current Conditions - Ice So Far Today</TriggerLabel>
+                <ControlPageLabel>Current Conditions - Ice So Far Today</ControlPageLabel>
+            </State>
+
             <State id="summary">
                 <ValueType>String</ValueType>
                 <TriggerLabel>Current Conditions - Summary</TriggerLabel>
